@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 public class Program
 {
 // PROJECT: THE ADVENTURER’S SHOP
@@ -10,8 +11,13 @@ public class Program
 // Global player gold (double)
 // Global list for Shop Inventory and Player Inventory
 
-static double playerGold = 200;
-static string menuSelect = "1";
+
+    //global variables
+    static string userInput = "default1";
+    static double playerGold = 200;
+    static string menuSelect = "1";
+
+    static bool displayShopMenu = true;
 
 
 
@@ -20,13 +26,14 @@ static List<string> shopInventory = new List<string> {"Weapons", "Potions", "Gea
 
 //might refactor this later, use broad for shop selection, use Specific for editing
 //broad accesses specific 
-static List<string> playerBroadInventory = new List<string> {"Weapons", "Potions", "Gear"};
-static List<string> playerSpecificInventory = new List<string> {"Sword", "Healing", "Gear"};
+static List<string> playerBroadInventory = new List<string> {"1-Weapons", "2-Potions", "3-Gear"};
+static List<string> playerSpecificInventory = new List<string> {"1-Sword", "2-Healing", "3-Chestplate"};
 
-	public static void Main()
-	{
-		Console.WriteLine("Hello World");
-	}
+    public static void Main()
+    {
+        Console.WriteLine("Hello World of shopping");
+        DisplayMenu();
+    }
 
 // ==========================================
 // Number 8. METHODS:
@@ -81,57 +88,83 @@ static List<string> playerSpecificInventory = new List<string> {"Sword", "Healin
 
 //maybe turn VOID to INT or STRING later on
 public static void DisplayMenu()
-//might have to wrap in FOR LOOP
+{
+    // main shop loop
+    while (displayShopMenu)
     {
-        string userInput = "default1";
-    Console.WriteLine("Welcome to the Adventurer's Shop");
-    Console.WriteLine("Whats your fancy today?");
-    Console.WriteLine("1. View Items" +
-                    "\n2. Buy Item" +
-                    "\n3. Sell Item" +
-                    "\n4. View Inventory" +
-                    "\n5. Exit ");
+        userInput = "default1";
+        Console.WriteLine("Welcome to the Adventurer's Shop");
+        Console.WriteLine("Whats your fancy today?");
+        Console.WriteLine("1-View Items" +
+                        "\n2-Buy Item" +
+                        "\n3-Sell Item" +
+                        "\n4-View Inventory" +
+                        "\n5-Exit ");
 
-    userinput = Console.ReadLine();
-    if (userInput == "")
-        {      //reiterate to get a good result
-            Console.WriteLine("What's that? I couldnt hear you before (please type only 1 number\n ...)");
-            Console.WriteLine("Whats your fancy today?");
-            userinput = Console.ReadLine();
-            if ( userInput == "1")
-            {
-             Console.WriteLine("Here are my wares, take a gander!");
-             for (int i; i < shopInventory.Max; i++) 
-             {
-              Console.WriteLine(shopInventory[i]);
-
-             }
-
-            }
-        if (userInput == "1")
+        try
         {
-            Console.WriteLine("Here are my wares, take a gander!");
-            for (int i; i < shopInventory.Max; i++) 
+            userInput = Console.ReadLine()?.Trim().ToLower();
+
+            if (string.IsNullOrEmpty(userInput)) //catch empty returns
+                {
+                Console.WriteLine("What's that? I couldnt hear you before (please type only 1 number\n ...)");
+                Console.WriteLine("Whats your fancy today?");
+                userInput = Console.ReadLine();
+                }
+        }
+
+        catch (Exception ex)
+            {
+            Console.WriteLine("An error occurred: " + ex.Message + " Sorry pal I didn't hear you");
+            Console.WriteLine("What'd you say? (select by entering a number)");
+            }
+
+
+        if ( userInput == "1")//normal function if user enters 1
+        {
+            Console.WriteLine("Here are my wares, take a gander! (Once you know the item you " 
+            +"want, remember the number and \nselect 2-BUY in the main Shop Menu");
+                                                //use count to iterate through as many 
+            for (int i = 0; i < shopInventory.Count; i++) //shop items as available
+            //dont use list.Max because it grabs the highest value contained, not the size of the list
             {
             Console.WriteLine(shopInventory[i]);
+            Console.WriteLine("Press Enter to return to main Shop Menu");
+            }
+            Console.ReadKey();
+        }
 
+        if (userInput == "1")
+        {
+            Console.WriteLine("Here are my wares, take a gander! (Once you know the item you " 
+             +"want, remember the number and \nselect 2-BUY in the main Shop Menu");
+            for (int i = 0; i < shopInventory.Count; i++) 
+            {
+            Console.WriteLine(shopInventory[i]);
+            }
+             Console.WriteLine("Press Enter to return to main Shop Menu");
+            Console.ReadKey();
+        }
+
+        // REMINDER create selction logic for Menus 2 through 4, 1 and 5 have been created
+
+        if (userInput == "5")
+        {
+            Console.WriteLine("Thank you for visiting The Adventurer's Shop");
+            displayShopMenu = false;
+        
             }
             
-        }
+        }  //LOOP inside Display method ends
 
+        } //Displaymenu method ends
 
-        }
-    
-    }
     // BuyItem()
 
     //SellItem()
 
     //ShowInventory()
 
-
-
-
-//if you don't put this curly bracket at the very bottom, using System doesnt know that 
-// this class also wants to use its logic as well
-}
+}//this is the end, the far reaches of Program.cs
+    //if you don't put this curly bracket at the very bottom, using System doesnt know that 
+    // other class methods also want to use its logic as well  

@@ -142,7 +142,7 @@ public static void DisplayMenu()
             {
             Console.WriteLine(shopInventory[i]);
             }
-             Console.WriteLine("Press Enter to return to main Shop Menu");
+            Console.WriteLine("Press Enter to return to main Shop Menu");
             Console.ReadKey();
         }
 
